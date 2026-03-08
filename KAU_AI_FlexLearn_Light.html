@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبادرة مسارات الذكاء الاصطناعي | جامعة الملك عبدالعزيز</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--kau:#006633;--kau-mid:#008844;--kau-light:#E6F5ED;--kau-ultra:#F0FAF4;--gold:#B8960F;--gold-light:#FDF8E8;--emerald:#059669;--emerald-soft:#D1FAE5;--teal:#0D9488;--bg:#FAFCFB;--white:#FFF;--cream:#F7F9F8;--text:#1A2E23;--text2:#3D5A4A;--muted:#6B8A77;--light:#94B3A1;--bdr:#E2EDE6;--bdr2:#C8DDD0;--sh-s:0 1px 3px rgba(0,40,20,.06);--sh-m:0 4px 16px rgba(0,40,20,.07);--sh-l:0 12px 40px rgba(0,40,20,.08);--sh-c:0 2px 12px rgba(0,40,20,.05);--r-s:10px;--r-m:16px;--r-l:24px;--r-x:32px}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.8}
+.page-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(170deg,#F0FAF4 0%,#FFF 40%,#FAFCFB 100%)}
+.page-bg::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(0,102,51,.03) 1px,transparent 0);background-size:40px 40px}
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(80px);animation:bf 20s ease-in-out infinite}
+.b1{width:500px;height:500px;top:-100px;right:-100px;background:rgba(0,102,51,.06)}
+.b2{width:400px;height:400px;bottom:10%;left:-80px;background:rgba(13,148,136,.05);animation-direction:reverse;animation-duration:25s}
+.b3{width:300px;height:300px;top:40%;right:20%;background:rgba(184,150,15,.04);animation-delay:5s;animation-duration:18s}
+@keyframes bf{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,30px) scale(.95)}}
+
+/* NAV */
+.nav{position:fixed;top:0;right:0;left:0;z-index:1000;padding:14px 48px;display:flex;align-items:center;justify-content:space-between;transition:all .4s}
+.nav.scrolled{background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--bdr);box-shadow:var(--sh-s);padding:10px 48px}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text)}
+.nav-logo{width:46px;height:46px;border-radius:13px;background:var(--kau);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff;font-family:'Space Grotesk',sans-serif;box-shadow:0 4px 14px rgba(0,102,51,.25)}
+.nav-t{font-size:15px;font-weight:700}.nav-st{font-size:11px;color:var(--muted)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:var(--kau)}
+.nav-cta{background:var(--kau)!important;color:#fff!important;padding:10px 26px;border-radius:var(--r-s);font-weight:600!important;font-size:13px!important;box-shadow:0 4px 14px rgba(0,102,51,.25);transition:all .3s!important}
+.nav-cta:hover{background:var(--kau-mid)!important;transform:translateY(-1px)}
+.mob-tog{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;padding:140px 60px 100px}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--kau-light);border:1px solid var(--bdr);padding:8px 20px;border-radius:100px;margin-bottom:28px;font-size:13px;color:var(--kau);font-weight:600;animation:fiu .7s ease}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.6)}}
+.hero h1{font-family:'Tajawal',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;line-height:1.25;margin-bottom:20px;animation:fiu .7s ease .1s both}
+.hero h1 .hl{background:linear-gradient(135deg,var(--kau),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-desc{font-size:17px;color:var(--muted);max-width:660px;margin-bottom:40px;line-height:1.9;animation:fiu .7s ease .2s both}
+.hero-stats{display:flex;gap:40px;margin-bottom:44px;animation:fiu .7s ease .3s both}
+.stat{text-align:center;background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-m);padding:20px 28px;box-shadow:var(--sh-c);transition:all .3s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--sh-m);border-color:var(--bdr2)}
+.stat-n{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--kau)}
+.stat-l{font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
+.hero-actions{display:flex;gap:14px;animation:fiu .7s ease .4s both}
+.btn-p{background:var(--kau);color:#fff;border:none;padding:16px 38px;border-radius:var(--r-s);font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .3s;box-shadow:0 6px 24px rgba(0,102,51,.25)}
+.btn-p:hover{background:var(--kau-mid);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,102,51,.3)}
+.btn-s{background:var(--white);color:var(--text);border:1px solid var(--bdr2);padding:16px 38px;border-radius:var(--r-s);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .3s;box-shadow:var(--sh-s)}
+.btn-s:hover{background:var(--kau-ultra);border-color:var(--kau);transform:translateY(-2px)}
+@keyframes fiu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* PARTNERS */
+.partners{position:relative;z-index:1;padding:36px 60px;background:var(--white);border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr)}
+.partners-lbl{text-align:center;font-size:11px;color:var(--light);text-transform:uppercase;letter-spacing:4px;margin-bottom:20px;font-weight:600}
+.partners-row{display:flex;justify-content:center;align-items:center;gap:50px;flex-wrap:wrap}
+.pl{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;color:var(--light);letter-spacing:1.5px;transition:color .3s}
+.pl:hover{color:var(--kau)}
+
+/* SECTION */
+.sec{position:relative;z-index:1;padding:90px 60px;max-width:1260px;margin:0 auto}
+.sec-lbl{font-size:12px;color:var(--emerald);text-transform:uppercase;letter-spacing:3px;font-weight:700;margin-bottom:10px}
+.sec-ttl{font-family:'Tajawal',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:12px;line-height:1.3}
+.sec-desc{font-size:15px;color:var(--muted);max-width:560px;margin-bottom:44px;line-height:1.8}
+
+/* OBJECTIVES */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.obj-card{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-l);padding:32px;transition:all .35s;box-shadow:var(--sh-c)}
+.obj-card:hover{transform:translateY(-6px);box-shadow:var(--sh-l);border-color:var(--bdr2)}
+.obj-ic{width:52px;height:52px;border-radius:14px;background:var(--kau-light);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.obj-card:hover .obj-ic{background:var(--emerald-soft)}
+.obj-t{font-size:17px;font-weight:700;margin-bottom:8px}.obj-d{font-size:14px;color:var(--muted);line-height:1.9}
+
+/* PATHWAYS */
+.pw-list{display:flex;flex-direction:column;gap:12px}
+.pw{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-m);overflow:hidden;transition:all .35s;cursor:pointer;box-shadow:var(--sh-c)}
+.pw:hover{box-shadow:var(--sh-m);border-color:var(--bdr2)}.pw.active{border-color:var(--kau);box-shadow:0 4px 20px rgba(0,102,51,.1)}
+.pw-h{display:flex;align-items:center;gap:18px;padding:22px 28px}
+.pw-num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--kau);min-width:48px}
+.pw-info{flex:1}.pw-name{font-size:16px;font-weight:700;margin-bottom:2px}
+.pw-en{font-family:'Space Grotesk',sans-serif;font-size:12px;color:var(--light);font-weight:500}
+.pw-meta{display:flex;gap:10px;align-items:center}
+.pw-tag{font-size:11px;padding:4px 14px;border-radius:100px;background:var(--kau-light);color:var(--kau);font-weight:600}
+.pw-tag.gd{background:var(--gold-light);color:var(--gold)}
+.pw-exp{width:32px;height:32px;border-radius:8px;background:var(--kau-ultra);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted);transition:all .3s}
+.pw.active .pw-exp{transform:rotate(180deg);color:var(--kau);background:var(--kau-light)}
+.pw-det{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.pw.active .pw-det{max-height:600px}
+.pw-courses{padding:20px 28px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;border-top:1px solid var(--bdr)}
+.ci{background:var(--cream);border-radius:var(--r-s);padding:16px 18px;border:1px solid var(--bdr);transition:all .3s}
+.ci:hover{border-color:var(--bdr2);background:var(--kau-ultra)}
+.ci-n{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;margin-bottom:4px}
+.ci-p{font-size:12px;color:var(--muted)}.ci-d{font-size:11px;color:var(--emerald);margin-top:6px;font-weight:600}
+
+/* AUDIENCE */
+.aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.aud{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-l);padding:32px 24px;text-align:center;box-shadow:var(--sh-c);transition:all .35s}
+.aud:hover{transform:translateY(-6px);box-shadow:var(--sh-l);border-color:var(--bdr2)}
+.aud-ic{font-size:36px;margin-bottom:14px}.aud-t{font-size:15px;font-weight:700;margin-bottom:6px}
+.aud-d{font-size:12px;color:var(--muted)}.aud-c{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--kau);margin-top:10px}
+
+/* REG */
+.reg-sec{position:relative;z-index:1;padding:90px 60px}
+.reg-box{max-width:880px;margin:0 auto;background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-x);padding:52px;box-shadow:var(--sh-l);position:relative}
+.reg-box::before{content:'';position:absolute;top:0;right:0;left:0;height:5px;background:linear-gradient(90deg,var(--kau),var(--teal),var(--emerald));border-radius:var(--r-x) var(--r-x) 0 0}
+.reg-t{font-family:'Tajawal',sans-serif;font-size:28px;font-weight:800;text-align:center;margin-bottom:6px}
+.reg-st{text-align:center;color:var(--muted);font-size:14px;margin-bottom:36px}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:36px}
+.sd{width:40px;height:5px;border-radius:100px;background:var(--bdr);transition:all .4s}
+.sd.active{background:var(--kau);width:60px}.sd.done{background:var(--emerald-soft)}
+.fs{display:none}.fs.active{display:block;animation:fiu .4s ease}
+.fs-t{font-size:17px;font-weight:700;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--bdr)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fgi{display:flex;flex-direction:column;gap:6px}.fgi.full{grid-column:1/-1}
+.fl{font-size:13px;font-weight:600;color:var(--text2)}.fl .req{color:#DC2626}
+.fi,.fsel{background:var(--cream);border:1px solid var(--bdr);border-radius:var(--r-s);padding:13px 16px;font-size:14px;color:var(--text);font-family:inherit;transition:all .3s;outline:none}
+.fi::placeholder{color:var(--light)}
+.fi:focus,.fsel:focus{border-color:var(--kau);background:var(--white);box-shadow:0 0 0 3px rgba(0,102,51,.08)}
+.fsel{cursor:pointer;-webkit-appearance:none}.fsel option{background:#fff}
+
+.psg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.psc{background:var(--cream);border:2px solid var(--bdr);border-radius:var(--r-m);padding:18px;cursor:pointer;transition:all .3s;position:relative}
+.psc:hover{border-color:var(--bdr2);background:var(--kau-ultra)}.psc.sel{border-color:var(--kau);background:var(--kau-light)}
+.psc .ck{position:absolute;top:10px;left:10px;width:22px;height:22px;border-radius:50%;border:2px solid var(--bdr2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .3s;color:transparent}
+.psc.sel .ck{background:var(--kau);border-color:var(--kau);color:#fff}
+.psn{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--kau);margin-bottom:6px}
+.psnm{font-size:13px;font-weight:600}.pspr{font-size:11px;color:var(--muted)}
+
+.terms{background:var(--cream);border:1px solid var(--bdr);border-radius:var(--r-m);padding:22px;max-height:240px;overflow-y:auto;margin-bottom:20px;font-size:13px;line-height:2;color:var(--muted)}
+.terms::-webkit-scrollbar{width:5px}.terms::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+.cbg{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:14px;color:var(--text2)}
+.ccb{width:22px;height:22px;border-radius:6px;border:2px solid var(--bdr2);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0;font-size:13px;color:transparent}
+.ccb.checked{background:var(--kau);border-color:var(--kau);color:#fff}
+
+.fa{display:flex;justify-content:space-between;margin-top:28px;gap:14px}
+.btn-bk{background:var(--cream);border:1px solid var(--bdr);color:var(--text2);padding:13px 30px;border-radius:var(--r-s);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .3s}
+.btn-bk:hover{background:var(--kau-ultra);border-color:var(--bdr2)}
+.btn-nx{background:var(--kau);color:#fff;border:none;padding:13px 36px;border-radius:var(--r-s);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(0,102,51,.2);transition:all .3s}
+.btn-nx:hover{background:var(--kau-mid);transform:translateY(-1px)}.btn-nx:disabled{opacity:.35;cursor:not-allowed;transform:none}
+
+.suc{text-align:center;padding:36px 0}
+.suc-ic{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--kau),var(--emerald));display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff;margin:0 auto 22px;box-shadow:0 10px 36px rgba(0,102,51,.25);animation:si .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes si{from{transform:scale(0)}to{transform:scale(1)}}
+.suc-t{font-size:26px;font-weight:800;margin-bottom:10px}.suc-d{color:var(--muted);font-size:14px;max-width:400px;margin:0 auto;line-height:1.9}
+
+/* FAQ */
+.faq-l{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.fqi{background:var(--white);border:1px solid var(--bdr);border-radius:var(--r-m);overflow:hidden;cursor:pointer;box-shadow:var(--sh-c);transition:all .3s}
+.fqi:hover{border-color:var(--bdr2)}.fqi.open{border-color:var(--kau)}
+.fq{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.fq-arr{transition:transform .3s;font-size:16px;color:var(--light)}
+.fqi.open .fq-arr{transform:rotate(180deg);color:var(--kau)}
+.fqa{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.fqi.open .fqa{max-height:300px}
+.fqa-in{padding:0 24px 18px;font-size:13px;color:var(--muted);line-height:1.9;border-top:1px solid var(--bdr);padding-top:14px}
+
+/* FOOTER */
+.ft{position:relative;z-index:1;padding:50px 60px;background:var(--white);border-top:1px solid var(--bdr);text-align:center}
+.ft-logos{display:flex;justify-content:center;gap:32px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.ft-li{font-size:12px;color:var(--muted);font-weight:600}
+.ft-txt{font-size:12px;color:var(--light)}
+
+@media(max-width:768px){
+  .hero{padding:120px 24px 60px}.sec,.reg-sec{padding:60px 24px}
+  .hero-stats{gap:12px;flex-wrap:wrap}.stat{padding:14px 18px}.stat-n{font-size:28px}
+  .hero-actions{flex-direction:column}.nav-links{display:none}.mob-tog{display:block}
+  .fg{grid-template-columns:1fr}.reg-box{padding:32px 22px}.psg{grid-template-columns:1fr}
+  .partners{padding:28px 24px}.partners-row{gap:24px}.pl{font-size:13px}
+  .nav{padding:12px 20px}.ft{padding:36px 24px}.pw-h{flex-wrap:wrap}.pw-meta{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<div class="page-bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-brand"><div class="nav-logo">KAU</div><div><div class="nav-t">مسارات الذكاء الاصطناعي</div><div class="nav-st">جامعة الملك عبدالعزيز</div></div></a>
+  <div class="nav-links" id="navLinks"><a href="#about">عن المبادرة</a><a href="#pathways">المسارات</a><a href="#audience">الفئات المستهدفة</a><a href="#faq">الأسئلة الشائعة</a><a href="#register" class="nav-cta">سجّل الآن</a></div>
+  <button class="mob-tog" onclick="document.getElementById('navLinks').style.display=document.getElementById('navLinks').style.display==='flex'?'none':'flex'">☰</button>
+</nav>
+
+<section class="hero"><div class="hero-inner">
+  <div class="badge"><span class="dot"></span> التسجيل متاح الآن — مبادرة FutureX</div>
+  <h1>مسارات <span class="hl">الذكاء الاصطناعي</span><br>لمنسوبي جامعة الملك عبدالعزيز</h1>
+  <p class="hero-desc">مبادرة تعليمية شاملة عبر منصة Coursera بالشراكة مع المنصة الوطنية للتعليم الإلكتروني FutureX، لتمكين أعضاء هيئة التدريس والطلاب والموظفين من اكتساب مهارات الذكاء الاصطناعي ودعم التعلم مدى الحياة تحقيقًا لرؤية المملكة 2030.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">500</div><div class="stat-l">رخصة تعليمية</div></div>
+    <div class="stat"><div class="stat-n">10</div><div class="stat-l">مسارات تدريبية</div></div>
+    <div class="stat"><div class="stat-n">40+</div><div class="stat-l">دورة على Coursera</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">فئات مستهدفة</div></div>
+  </div>
+  <div class="hero-actions"><button class="btn-p" onclick="scrollTo('#register')">سجّل في المبادرة ←</button><button class="btn-s" onclick="scrollTo('#pathways')">استعراض المسارات</button></div>
+</div></section>
+
+<div class="partners"><div class="partners-lbl">بالشراكة مع</div><div class="partners-row"><span class="pl">COURSERA</span><span class="pl">FutureX</span><span class="pl">NELC</span><span class="pl">GOOGLE</span><span class="pl">IBM</span><span class="pl">DeepLearning.AI</span><span class="pl">STANFORD</span></div></div>
+
+<section class="sec" id="about">
+  <div class="sec-lbl">● عن المبادرة</div><div class="sec-ttl">تمكين شامل بمهارات المستقبل</div>
+  <div class="sec-desc">تحت إشراف عمادة التعلم الإلكتروني والتعليم عن بُعد، تهدف المبادرة إلى بناء قدرات منسوبي الجامعة في الذكاء الاصطناعي عبر مسارات عالمية معتمدة.</div>
+  <div class="obj-grid">
+    <div class="obj-card"><div class="obj-ic">🎯</div><div class="obj-t">الرسالة</div><div class="obj-d">تمكين الطلاب وأعضاء هيئة التدريس والموظفين من اكتساب المهارات والمعرفة المستدامة والتطوير المهني المستمر لتحقيق التنمية الشاملة والمساهمة في تقدم الجامعة محلياً وعالمياً.</div></div>
+    <div class="obj-card"><div class="obj-ic">🔭</div><div class="obj-t">الرؤية</div><div class="obj-d">تقديم مسارات تعلم مرن تعزز تنافسية القدرات البشرية لمنسوبي الجامعة ليكون كل فرد منافساً محلياً وعالمياً في مجالات الذكاء الاصطناعي وتطبيقاته.</div></div>
+    <div class="obj-card"><div class="obj-ic">⚡</div><div class="obj-t">أهداف المبادرة</div><div class="obj-d">ضمان الوصول العادل إلى التعليم الإلكتروني، وخلق قيمة مضافة من خلال تشجيع المتعلمين على الإسهام الفعال والابتكار، ودعم التعلم مدى الحياة.</div></div>
+    <div class="obj-card"><div class="obj-ic">🏛️</div><div class="obj-t">الجهة المشرفة</div><div class="obj-d">عمادة التعلم الإلكتروني والتعليم عن بُعد بجامعة الملك عبدالعزيز، بالتعاون مع المركز الوطني للتعليم الإلكتروني عبر المنصة الوطنية FutureX.</div></div>
+    <div class="obj-card"><div class="obj-ic">🌍</div><div class="obj-t">التوافق مع رؤية 2030</div><div class="obj-d">تطوير رأس المال البشري، تعزيز التحول الرقمي، رفع كفاءة مخرجات التعلم، ومواءمة المهارات مع احتياجات سوق العمل المستقبلي.</div></div>
+    <div class="obj-card"><div class="obj-ic">📜</div><div class="obj-t">الشهادات</div><div class="obj-d">يحصل المتعلم عند إتمام كل مسار على شهادة معتمدة من Coursera صادرة من الجامعة أو الشركة المقدمة، يمكن إضافتها للسيرة الذاتية وLinkedIn.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="pathways">
+  <div class="sec-lbl">● المسارات التدريبية</div><div class="sec-ttl">10 مسارات في الذكاء الاصطناعي</div>
+  <div class="sec-desc">مسارات مصممة بعناية تغطي مختلف التخصصات والمستويات.</div>
+  <div class="pw-list" id="pwC"></div>
+</section>
+
+<section class="sec" id="audience">
+  <div class="sec-lbl">● الفئات المستهدفة</div><div class="sec-ttl">لكل فئة مسار مناسب</div>
+  <div class="sec-desc">500 رخصة تعليمية موزعة بعناية على فئات منسوبي الجامعة.</div>
+  <div class="aud-grid">
+    <div class="aud"><div class="aud-ic">👨‍🏫</div><div class="aud-t">أعضاء هيئة التدريس</div><div class="aud-d">المسارات 1، 2، 3، 4، 10</div><div class="aud-c">150 رخصة</div></div>
+    <div class="aud"><div class="aud-ic">🎓</div><div class="aud-t">طلاب الدراسات العليا</div><div class="aud-d">المسارات 6، 7، 8، 9</div><div class="aud-c">120 رخصة</div></div>
+    <div class="aud"><div class="aud-ic">📚</div><div class="aud-t">طلاب البكالوريوس</div><div class="aud-d">المسارات 1، 2، 6، 7</div><div class="aud-c">130 رخصة</div></div>
+    <div class="aud"><div class="aud-ic">💼</div><div class="aud-t">الموظفون الإداريون</div><div class="aud-d">المسارات 1، 2، 4</div><div class="aud-c">60 رخصة</div></div>
+    <div class="aud"><div class="aud-ic">🖥️</div><div class="aud-t">الموظفون التقنيون</div><div class="aud-d">المسارات 7، 8، 10</div><div class="aud-c">40 رخصة</div></div>
+  </div>
+</section>
+
+<section class="reg-sec" id="register"><div class="reg-box">
+  <div class="reg-t">التسجيل في المبادرة</div><div class="reg-st">املأ البيانات التالية للتسجيل في مسارات الذكاء الاصطناعي</div>
+  <div class="steps"><div class="sd active" data-step="1"></div><div class="sd" data-step="2"></div><div class="sd" data-step="3"></div><div class="sd" data-step="4"></div></div>
+  <div class="fs active" data-step="1"><div class="fs-t">📋 البيانات الشخصية</div><div class="fg">
+    <div class="fgi"><label class="fl">الاسم الأول <span class="req">*</span></label><input class="fi" placeholder="الاسم الأول"></div>
+    <div class="fgi"><label class="fl">اسم الأب <span class="req">*</span></label><input class="fi" placeholder="اسم الأب"></div>
+    <div class="fgi"><label class="fl">اسم الجد <span class="req">*</span></label><input class="fi" placeholder="اسم الجد"></div>
+    <div class="fgi"><label class="fl">اسم العائلة <span class="req">*</span></label><input class="fi" placeholder="اسم العائلة"></div>
+    <div class="fgi"><label class="fl">رقم الهوية الوطنية / الإقامة <span class="req">*</span></label><input class="fi" placeholder="رقم الهوية (10 أرقام)" maxlength="10"></div>
+    <div class="fgi"><label class="fl">الجنس <span class="req">*</span></label><select class="fsel"><option value="">— اختر —</option><option>ذكر</option><option>أنثى</option></select></div>
+    <div class="fgi"><label class="fl">رقم الجوال <span class="req">*</span></label><input class="fi" placeholder="05XXXXXXXX" maxlength="10"></div>
+    <div class="fgi"><label class="fl">البريد الإلكتروني الجامعي <span class="req">*</span></label><input class="fi" placeholder="name@stu.kau.edu.sa"></div>
+  </div><div class="fa"><div></div><button class="btn-nx" onclick="ns(1)">التالي ←</button></div></div>
+
+  <div class="fs" data-step="2"><div class="fs-t">🏫 البيانات الأكاديمية والوظيفية</div><div class="fg">
+    <div class="fgi"><label class="fl">الفئة <span class="req">*</span></label><select class="fsel"><option value="">— اختر الفئة —</option><option>عضو هيئة تدريس</option><option>طالب دراسات عليا</option><option>طالب بكالوريوس</option><option>موظف إداري</option><option>موظف تقني</option></select></div>
+    <div class="fgi"><label class="fl">الكلية <span class="req">*</span></label><select class="fsel"><option value="">— اختر الكلية —</option><option>كلية الحاسبات وتقنية المعلومات</option><option>كلية الهندسة</option><option>كلية العلوم</option><option>كلية الطب</option><option>كلية الصيدلة</option><option>كلية طب الأسنان</option><option>كلية العلوم الطبية التطبيقية</option><option>كلية الاقتصاد والإدارة</option><option>كلية الآداب والعلوم الإنسانية</option><option>كلية الحقوق</option><option>كلية التصاميم والفنون</option><option>كلية علوم الأرض</option><option>كلية علوم البحار</option><option>كلية الأرصاد والبيئة وزراعة المناطق الجافة</option><option>كلية السياحة</option><option>كلية الدراسات العليا التربوية</option><option>كلية التمريض</option><option>كلية الأعمال برابغ</option><option>كلية الحاسبات برابغ</option><option>كلية العلوم والآداب برابغ</option><option>كلية الهندسة برابغ</option><option>معهد اللغة الإنجليزية</option><option>عمادة / إدارة أخرى</option></select></div>
+    <div class="fgi"><label class="fl">القسم / التخصص <span class="req">*</span></label><input class="fi" placeholder="مثال: تقنية المعلومات"></div>
+    <div class="fgi"><label class="fl">الرقم الجامعي / الوظيفي</label><input class="fi" placeholder="الرقم الجامعي أو الوظيفي"></div>
+    <div class="fgi"><label class="fl">الدرجة العلمية</label><select class="fsel"><option value="">— اختر —</option><option>بكالوريوس (طالب حالي)</option><option>ماجستير (طالب حالي)</option><option>دكتوراه (طالب حالي)</option><option>محاضر</option><option>أستاذ مساعد</option><option>أستاذ مشارك</option><option>أستاذ</option><option>موظف</option></select></div>
+    <div class="fgi"><label class="fl">مستوى اللغة الإنجليزية <span class="req">*</span></label><select class="fsel"><option value="">— اختر —</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>متقدم جداً / IELTS 6+</option></select></div>
+  </div><div class="fa"><button class="btn-bk" onclick="ps(2)">→ السابق</button><button class="btn-nx" onclick="ns(2)">التالي ←</button></div></div>
+
+  <div class="fs" data-step="3"><div class="fs-t">🎯 اختيار المسار التدريبي</div><p style="font-size:13px;color:var(--muted);margin-bottom:18px;">اختر المسار الذي ترغب في الالتحاق به (يمكنك اختيار مسار واحد أو أكثر)</p>
+  <div class="psg" id="psg"></div>
+  <div class="fgi full" style="margin-top:18px"><label class="fl">سبب اختيارك لهذا المسار</label><input class="fi" placeholder="اختياري — اذكر السبب أو الهدف المهني"></div>
+  <div class="fa"><button class="btn-bk" onclick="ps(3)">→ السابق</button><button class="btn-nx" onclick="ns(3)">التالي ←</button></div></div>
+
+  <div class="fs" data-step="4"><div class="fs-t">📄 الشروط والأحكام</div>
+  <div class="terms"><strong>شروط وأحكام التسجيل في مبادرة مسارات الذكاء الاصطناعي:</strong><br><br>1. يجب أن يكون المتقدم من منسوبي جامعة الملك عبدالعزيز.<br><br>2. يلتزم المتقدم بالبدء في المسار خلال أسبوعين من تفعيل الرخصة.<br><br>3. يلتزم المتقدم بإكمال ما لا يقل عن 70% من المحتوى خلال الفترة المحددة.<br><br>4. يحق للعمادة سحب الرخصة في حال التوقف أكثر من 30 يومًا.<br><br>5. يتحمل المتقدم مسؤولية الحفاظ على بيانات حسابه على Coursera.<br><br>6. الشهادات تصدر باسم المتقدم ويمكن إضافتها لـ LinkedIn.<br><br>7. يوافق المتقدم على مشاركة بيانات التقدم مع العمادة.<br><br>8. يحق للعمادة تعديل الشروط حسب المصلحة العامة.<br><br>9. التسجيل مجاني بالكامل.<br><br>10. الأولوية حسب الفئة وتوفر الرخص.</div>
+  <div class="cbg" onclick="tt()" style="margin-bottom:14px"><div class="ccb" id="tc">✓</div><span>أوافق على جميع الشروط والأحكام <span class="req">*</span></span></div>
+  <div class="cbg" onclick="td()"><div class="ccb" id="dc">✓</div><span>أوافق على مشاركة بيانات التقدم مع العمادة <span class="req">*</span></span></div>
+  <div class="fa"><button class="btn-bk" onclick="ps(4)">→ السابق</button><button class="btn-nx" id="subBtn" onclick="sf()" disabled>تقديم الطلب ✓</button></div></div>
+
+  <div class="fs" data-step="5"><div class="suc"><div class="suc-ic">✓</div><div class="suc-t">تم تقديم طلبك بنجاح!</div><div class="suc-d">سيتم مراجعة طلبك وتفعيل الرخصة التعليمية على منصة Coursera عبر FutureX. ستصلك رسالة على بريدك الجامعي خلال 3-5 أيام عمل.</div><div style="margin-top:28px;font-size:12px;color:var(--light)">عمادة التعلم الإلكتروني والتعليم عن بُعد — جامعة الملك عبدالعزيز</div></div></div>
+</div></section>
+
+<section class="sec" id="faq"><div class="sec-lbl">● الأسئلة الشائعة</div><div class="sec-ttl">أسئلة متكررة</div><div class="sec-desc">إجابات على أبرز الاستفسارات حول المبادرة.</div>
+<div class="faq-l">
+  <div class="fqi" onclick="tf(this)"><div class="fq">ما هي مبادرة مسارات الذكاء الاصطناعي؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">هي مبادرة من عمادة التعلم الإلكتروني والتعليم عن بُعد بجامعة الملك عبدالعزيز، تتيح لمنسوبي الجامعة الوصول إلى دورات عالمية في الذكاء الاصطناعي عبر Coursera، من خلال 500 رخصة ضمن FutureX.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">من يمكنه التسجيل؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">جميع منسوبي الجامعة: أعضاء هيئة تدريس، طلاب بكالوريوس ودراسات عليا، وموظفون. الأولوية حسب الفئة المستهدفة لكل مسار وتوفر الرخص.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">هل التسجيل مجاني؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">نعم، مجاني بالكامل. تتحمل الجامعة تكلفة الرخص عبر مبادرة FutureX التابعة للمركز الوطني للتعليم الإلكتروني.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">هل يمكنني التسجيل في أكثر من مسار؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">نعم، يمكنك اختيار أكثر من مسار. ويمكنك إضافة مسارات لاحقًا بحسب توفر المقاعد.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">هل أحصل على شهادة؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">نعم، شهادة رسمية من Coursera صادرة من الجهة المقدمة (Google, IBM, Stanford...) يمكن إضافتها لـ LinkedIn.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">ما لغة الدورات؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">الإنجليزية مع ترجمة عربية في معظم الدورات. يُنصح بمستوى متوسط على الأقل.</div></div></div>
+  <div class="fqi" onclick="tf(this)"><div class="fq">ما المدة المتاحة؟<span class="fq-arr">▾</span></div><div class="fqa"><div class="fqa-in">تختلف حسب المسار (15-100 ساعة) بنظام ذاتي السرعة. يجب البدء خلال أسبوعين من التفعيل.</div></div></div>
+</div></section>
+
+<footer class="ft"><div class="ft-logos"><span class="ft-li">جامعة الملك عبدالعزيز</span><span class="ft-li">|</span><span class="ft-li">عمادة التعلم الإلكتروني والتعليم عن بُعد</span><span class="ft-li">|</span><span class="ft-li">FutureX — NELC</span><span class="ft-li">|</span><span class="ft-li">Coursera</span></div><div class="ft-txt">© 2026 جميع الحقوق محفوظة — مبادرة مسارات الذكاء الاصطناعي — جامعة الملك عبدالعزيز</div></footer>
+
+<script>
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)});
+function scrollTo(s){document.querySelector(s).scrollIntoView({behavior:'smooth'})}
+const P=[
+{n:"01",ar:"أساسيات الذكاء الاصطناعي للجميع",en:"AI Essentials for Everyone",lv:"مبتدئ",tg:"الجميع",c:[{n:"AI For Everyone",p:"DeepLearning.AI",d:"4 ساعات"},{n:"AI Foundations for Everyone Specialization",p:"IBM",d:"12 ساعة"},{n:"Google AI Essentials",p:"Google",d:"10 ساعات"},{n:"Real-World AI for Everyone",p:"Anthropic & AWIT",d:"15 ساعة"}]},
+{n:"02",ar:"الذكاء التوليدي وهندسة الأوامر",en:"Generative AI & Prompt Engineering",lv:"مبتدئ-متوسط",tg:"الجميع",c:[{n:"Generative AI for Everyone",p:"DeepLearning.AI",d:"5 ساعات"},{n:"Generative AI Fundamentals Specialization",p:"IBM",d:"15-25 ساعة"},{n:"Google AI Professional Certificate",p:"Google",d:"40+ ساعة"},{n:"Prompt Engineering for ChatGPT",p:"Vanderbilt University",d:"8 ساعات"}]},
+{n:"03",ar:"الذكاء الاصطناعي في التعليم",en:"AI in Education & Teaching",lv:"مبتدئ-متوسط",tg:"أعضاء هيئة التدريس",c:[{n:"Generative AI for Educators & Teachers",p:"Vanderbilt University",d:"20 ساعة"},{n:"AI in Education: Leveraging ChatGPT for Teaching",p:"Wharton & OpenAI",d:"8 ساعات"},{n:"AI Education for Teachers",p:"Macquarie & IBM",d:"15 ساعة"},{n:"AI-Powered Content Creation",p:"UC Davis",d:"8 ساعات"}]},
+{n:"04",ar:"الذكاء الاصطناعي في الأعمال",en:"AI for Business & Management",lv:"متوسط",tg:"هيئة تدريس / موظفون",c:[{n:"AI for Business Specialization",p:"University of Pennsylvania",d:"30 ساعة"},{n:"Generative AI for BI Analysts",p:"IBM",d:"12-18 ساعة"},{n:"Generative AI for Product Managers",p:"IBM",d:"15 ساعة"},{n:"Excel for Business with AI",p:"Macquarie University",d:"8 ساعات"}]},
+{n:"05",ar:"الذكاء الاصطناعي في الرعاية الصحية",en:"AI in Healthcare",lv:"متوسط",tg:"التخصصات الصحية",c:[{n:"AI in Healthcare Specialization",p:"Stanford University",d:"40 ساعة"},{n:"Generative AI for Healthcare",p:"Google Cloud",d:"5 ساعات"},{n:"AI for Healthcare Systems",p:"University of Colorado",d:"20 ساعة"},{n:"GenAI Solutions for Modern Healthcare",p:"Coursera",d:"30 ساعة"}]},
+{n:"06",ar:"علم البيانات وتعلم الآلة",en:"Data Science & Machine Learning",lv:"متوسط-متقدم",tg:"طلاب حاسب وهندسة",c:[{n:"IBM Data Science Professional Certificate",p:"IBM",d:"60 ساعة"},{n:"Machine Learning Specialization",p:"DeepLearning.AI & Stanford",d:"40 ساعة"},{n:"Deep Learning Specialization",p:"DeepLearning.AI",d:"80 ساعة"},{n:"PyTorch for Deep Learning",p:"DeepLearning.AI",d:"30 ساعة"}]},
+{n:"07",ar:"الذكاء الاصطناعي في الأمن السيبراني",en:"AI in Cybersecurity",lv:"متوسط",tg:"طلاب / موظفون تقنيون",c:[{n:"IBM Cybersecurity Analyst Certificate",p:"IBM",d:"50 ساعة"},{n:"Google Cybersecurity Certificate",p:"Google",d:"50 ساعة"},{n:"Cybersecurity in the AI Era",p:"University of Maryland",d:"8 ساعات"},{n:"IBM & ISC2 Cybersecurity Specialist",p:"IBM & ISC2",d:"40 ساعة"}]},
+{n:"08",ar:"تطوير تطبيقات الذكاء الاصطناعي",en:"AI Application Development",lv:"متوسط-متقدم",tg:"طلاب حاسب",c:[{n:"IBM AI Developer Professional Certificate",p:"IBM",d:"80 ساعة"},{n:"IBM AI Engineering Certificate",p:"IBM",d:"60 ساعة"},{n:"AI for Medicine Specialization",p:"DeepLearning.AI",d:"30 ساعة"},{n:"Vibe Coding: Build Apps with AI",p:"Scrimba",d:"15 ساعة"}]},
+{n:"09",ar:"الذكاء الاصطناعي في التمويل",en:"AI in Finance & FinTech",lv:"متوسط",tg:"طلاب المالية",c:[{n:"ML & RL in Finance Specialization",p:"NYU Tandon",d:"30 ساعة"},{n:"AI for Finance Foundations",p:"UPenn",d:"8 ساعات"},{n:"AI Applications in Marketing & Finance",p:"UPenn",d:"8 ساعات"},{n:"Financial Engineering & Risk Management",p:"Columbia University",d:"40 ساعة"}]},
+{n:"10",ar:"إدارة منتجات الذكاء الاصطناعي",en:"AI Product Management",lv:"متوسط",tg:"هيئة تدريس / موظفون",c:[{n:"AI Product Management Specialization",p:"Duke University",d:"20 ساعة"},{n:"IBM AI Product Manager Certificate",p:"IBM",d:"50 ساعة"},{n:"Current Issues in Ethics and AI",p:"U of Colorado Boulder",d:"8 ساعات"}]}
+];
+const pwC=document.getElementById('pwC');
+P.forEach(p=>{const ch=p.c.map(c=>`<div class="ci"><div class="ci-n">${c.n}</div><div class="ci-p">${c.p}</div><div class="ci-d">⏱ ${c.d}</div></div>`).join('');pwC.innerHTML+=`<div class="pw" onclick="this.classList.toggle('active')"><div class="pw-h"><div class="pw-num">${p.n}</div><div class="pw-info"><div class="pw-name">${p.ar}</div><div class="pw-en">${p.en}</div></div><div class="pw-meta"><span class="pw-tag">${p.lv}</span><span class="pw-tag gd">${p.tg}</span></div><div class="pw-exp">▾</div></div><div class="pw-det"><div class="pw-courses">${ch}</div></div></div>`});
+const pg=document.getElementById('psg');
+P.forEach(p=>{pg.innerHTML+=`<div class="psc" onclick="this.classList.toggle('sel');this.querySelector('.ck').textContent=this.classList.contains('sel')?'✓':''"><div class="ck"></div><div class="psn">${p.n}</div><div class="psnm">${p.en}</div><div class="pspr" style="margin-top:3px">${p.ar}</div></div>`});
+let cs=1;
+function us(){document.querySelectorAll('.fs').forEach(s=>s.classList.remove('active'));document.querySelector(`.fs[data-step="${cs}"]`).classList.add('active');document.querySelectorAll('.sd').forEach(d=>{const s=+d.dataset.step;d.classList.remove('active','done');if(s===cs)d.classList.add('active');else if(s<cs)d.classList.add('done')})}
+function ns(f){if(f<4){cs=f+1;us()}}function ps(f){if(f>1){cs=f-1;us()}}
+let ta=false,da=false;
+function tt(){ta=!ta;document.getElementById('tc').classList.toggle('checked',ta);ck()}
+function td(){da=!da;document.getElementById('dc').classList.toggle('checked',da);ck()}
+function ck(){document.getElementById('subBtn').disabled=!(ta&&da)}
+function sf(){cs=5;us();document.querySelector('.steps').style.display='none';document.querySelector('.reg-t').textContent='شكراً لتسجيلك!';document.querySelector('.reg-st').textContent=''}
+function tf(e){e.classList.toggle('open')}
+</script>
+</body>
+</html>
